@@ -4,6 +4,15 @@
 # only guard before the CI scan until the repo is public (scripts/go-public.sh
 # turns push protection on). Bypass for a confirmed false positive:
 # git commit --no-verify
+# main is locked: every change lands through a PR, and .githooks/pre-push
+# refuses to push main, so a commit made on it would only be stranded.
+branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null)
+case "$branch" in
+  main|master)
+    echo "pre-commit: refusing to commit on $branch. Branch first: git fetch && git switch -c <name> origin/main" >&2
+    exit 1 ;;
+esac
+
 if ! command -v gitleaks >/dev/null 2>&1; then
   echo "pre-commit: gitleaks is not installed (brew install gitleaks); refusing to commit unchecked" >&2
   exit 1

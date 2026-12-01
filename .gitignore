@@ -24,3 +24,7 @@ out/
 
 # Personal editor colours; launch.json and tasks.json stay tracked.
 .vscode/settings.json
+
+# Claude Code worktrees (scripts/worktree.sh) and local settings; skills in .claude/skills/ ARE committed
+.claude/worktrees/
+.claude/settings.local.json
